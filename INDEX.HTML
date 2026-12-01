@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Mengenal Makhluk Hidup - IPA Kelas 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= HALAMAN PEMBUKA ================= -->
+  <section id="welcome-screen" class="welcome-screen active">
+    <div class="welcome-card">
+      <div class="badge-kurikulum">Kurikulum Merdeka • IPA Kelas 7 SMP</div>
+      <div class="hero-illustrations" aria-hidden="true">
+        <span>🌿</span><span>🦋</span><span>🧒</span><span>🌍</span><span>🌻</span>
+      </div>
+      <h1>Petualangan Mengenal Makhluk Hidup</h1>
+      <p class="subtitle">
+        Ayo jelajahi keajaiban alam! Pelajari 7 ciri makhluk hidup, bedakan dengan benda tak hidup, mainkan gim seru, dan uji kemampuanmu.
+      </p>
+
+      <div class="tujuan-box">
+        <h3>🎯 Tujuan Pembelajaran</h3>
+        <ul>
+          <li>Mengidentifikasi 7 ciri-ciri makhluk hidup di sekitar kita.</li>
+          <li>Membedakan makhluk hidup dengan benda tidak hidup.</li>
+          <li>Mengelompokkan makhluk hidup berdasarkan persamaan dan perbedaan karakteristiknya.</li>
+        </ul>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="student-name">Nama Lengkap Peserta Didik</label>
+          <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" required />
+        </div>
+        <div class="form-group">
+          <label for="student-class">Kelas</label>
+          <input type="text" id="student-class" placeholder="Contoh: 7A" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">🚀 Mulai Belajar Sekarang</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APLIKASI UTAMA ================= -->
+  <div id="main-app" class="main-app hidden">
+    <!-- Header Navigasi -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="logo-icon">🌱</span>
+        <div>
+          <h2 class="app-title">Petualangan Makhluk Hidup</h2>
+          <p class="student-badge" id="display-student-info">Siswa: - | Kelas: -</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="btn-google-docs-materi" href="#" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">📄 Materi Lengkap</a>
+        <a id="btn-google-docs-panduan" href="#" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">📘 Panduan Guru</a>
+        <a id="btn-google-sheet" href="#" target="_blank" rel="noopener" class="btn btn-accent btn-sm">📊 Spreadsheet Nilai</a>
+      </div>
+    </header>
+
+    <!-- Menu Tab Navigasi -->
+    <nav class="main-nav" aria-label="Menu Utama">
+      <button class="nav-btn active" data-target="tab-materi">📚 Materi Belajar</button>
+      <button class="nav-btn" data-target="tab-games">🎮 Gim Edukatif</button>
+      <button class="nav-btn" data-target="tab-kuis">📝 Kuis Evaluasi (15 Soal)</button>
+      <button class="nav-btn" data-target="tab-rekap">🏆 Rekap Hasil Belajar</button>
+    </nav>
+
+    <main class="container">
+      <!-- ================= TAB 1: MATERI PEMBELAJARAN ================= -->
+      <section id="tab-materi" class="tab-content active">
+        <div class="sub-nav">
+          <button class="sub-btn active" data-materi="materi-1">1. Karakteristik Makhluk Hidup</button>
+          <button class="sub-btn" data-materi="materi-2">2. Makhluk Hidup vs Benda Tak Hidup</button>
+          <button class="sub-btn" data-materi="materi-3">3. Klasifikasi Makhluk Hidup</button>
+        </div>
+
+        <!-- MATERI 1 -->
+        <article id="materi-1" class="materi-panel active">
+          <div class="section-header">
+            <h2>7 Karakteristik Utama Makhluk Hidup</h2>
+            <p>Sesuatu disebut makhluk hidup apabila memiliki ketujuh ciri berikut ini secara bersamaan:</p>
+          </div>
+          <div id="ciri-grid" class="ciri-grid">
+            <!-- Diisi otomatis melalui script.js -->
+          </div>
+        </article>
+
+        <!-- MATERI 2 -->
+        <article id="materi-2" class="materi-panel">
+          <div class="section-header">
+            <h2>Perbedaan Makhluk Hidup dan Benda Tidak Hidup</h2>
+            <p>Perhatikan perbedaan mendasar antara organisme hidup dan benda mati di lingkungan sekitar kita.</p>
+          </div>
+
+          <div class="comparison-visuals">
+            <div class="visual-box living">
+              <div class="emoji-art">🐕 🌳 👩‍🎓</div>
+              <h4>Contoh Makhluk Hidup</h4>
+              <p>Manusia, kucing, burung, pohon mangga, lumut, jamur, dan bakteri.</p>
+            </div>
+            <div class="visual-box non-living">
+              <div class="emoji-art">🪨 🚗 💧</div>
+              <h4>Contoh Benda Tidak Hidup</h4>
+              <p>Batu, air, tanah, udara, meja kayu, robot, dan mobil.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Aspek Pembeda</th>
+                  <th>Makhluk Hidup</th>
+                  <th>Benda Tidak Hidup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Respirasi (Bernapas)</strong></td>
+                  <td>Menghirup oksigen dan mengeluarkan karbon dioksida untuk energi.</td>
+                  <td>Tidak bernapas.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nutrisi (Makan)</strong></td>
+                  <td>Membutuhkan makanan dan air sebagai sumber energi.</td>
+                  <td>Tidak membutuhkan nutrisi (mobil butuh bensin, tetapi bukan untuk metabolisme sel).</td>
+                </tr>
+                <tr>
+                  <td><strong>Pertumbuhan</strong></td>
+                  <td>Bertambah ukuran (tinggi/massa) dari dalam tubuh dan bersifat tetap.</td>
+                  <td>Tidak tumbuh dari dalam (batu membesar hanya jika tertempel material luar).</td>
+                </tr>
+                <tr>
+                  <td><strong>Reproduksi</strong></td>
+                  <td>Mampu berkembang biak melestarikan jenisnya.</td>
+                  <td>Tidak dapat berkembang biak sendiri.</td>
+                </tr>
+                <tr>
+                  <td><strong>Iritabilitas</strong></td>
+                  <td>Peka dan merespons rangsangan lingkungan secara alami.</td>
+                  <td>Tidak merespons rangsangan secara biologis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pertanyaan Interaktif Materi 2 -->
+          <div class="interactive-check-box">
+            <h3>🔍 Uji Pemahaman Pengamatan</h3>
+            <p><strong>Kasus Pengamatan:</strong> Sebuah robot canggih dapat berjalan, berbicara ketika dipanggil, dan membutuhkan listrik untuk mengisi daya. Mengapa robot <u>tidak</u> termasuk makhluk hidup?</p>
+            <div class="check-options">
+              <button class="btn btn-outline check-answer-btn" data-correct="false">A. Karena robot tidak bisa bergerak sendiri</button>
+              <button class="btn btn-outline check-answer-btn" data-correct="true">B. Karena robot tidak tersusun atas sel, tidak tumbuh, dan tidak berkembang biak</button>
+              <button class="btn btn-outline check-answer-btn" data-correct="false">C. Karena robot terbuat dari logam yang keras</button>
+            </div>
+            <p id="check-feedback" class="feedback-msg"></p>
+          </div>
+        </article>
+
+        <!-- MATERI 3 -->
+        <article id="materi-3" class="materi-panel">
+          <div class="section-header">
+            <h2>Klasifikasi Makhluk Hidup</h2>
+            <p>Klasifikasi adalah cara pengelompokan makhluk hidup berdasarkan persamaan dan perbedaan ciri yang dimiliki.</p>
+          </div>
+
+          <div class="info-cards-row">
+            <div class="info-card">
+              <h3>🎯 Tujuan Klasifikasi</h3>
+              <ul>
+                <li>Mendeskripsikan ciri-ciri makhluk hidup agar mudah dikenali.</li>
+                <li>Mengelompokkan makhluk hidup berdasarkan persamaan ciri.</li>
+                <li>Mengetahui hubungan kekerabatan antarmakhluk hidup.</li>
+                <li>Mempelajari evolusi makhluk hidup atas dasar kekerabatan.</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>🌟 Manfaat Klasifikasi</h3>
+              <ul>
+                <li>Memudahkan kita dalam mempelajari makhluk hidup yang sangat beraneka ragam.</li>
+                <li>Mengetahui manfaat setiap jenis makhluk hidup bagi manusia.</li>
+                <li>Mengetahui adanya saling ketergantungan antarorganisme.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="classification-examples">
+            <h3>Ilustrasi Pengelompokan Berdasarkan Ciri</h3>
+            <div class="class-grid">
+              <div class="class-card">
+                <div class="class-icon">🐾</div>
+                <h4>Pengelompokan Hewan (Berdasarkan Tulang Belakang)</h4>
+                <p><strong>1. Vertebrata (Bertulang Belakang):</strong> Ikan (Pisces), Katak (Amfibi), Kadal (Reptil), Burung (Aves), Kucing (Mamalia).</p>
+                <p><strong>2. Avertebrata (Tidak Bertulang Belakang):</strong> Cacing tanah, Siput, Kupu-kupu, Ubur-ubur.</p>
+              </div>
+              <div class="class-card">
+                <div class="class-icon">🌿</div>
+                <h4>Pengelompokan Tumbuhan (Berdasarkan Biji)</h4>
+                <p><strong>1. Dikotil (Biji Berkeping Dua):</strong> Mangga, kacang tanah, jambu biji (akar tunggang, tulang daun menyirip).</p>
+                <p><strong>2. Monokotil (Biji Berkeping Satu):</strong> Jagung, padi, kelapa (akar serabut, tulang daun sejajar).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= TAB 2: GIM EDUKATIF ================= -->
+      <section id="tab-games" class="tab-content">
+        <div class="sub-nav">
+          <button class="sub-btn active" data-game="game-1">1. Tebak Gambar</button>
+          <button class="sub-btn" data-game="game-2">2. Kelompokkan</button>
+          <button class="sub-btn" data-game="game-3">3. Benar atau Salah</button>
+          <button class="sub-btn" data-game="game-4">4. Menjodohkan</button>
+        </div>
+
+        <!-- GAME 1: TEBAK GAMBAR -->
+        <div id="game-1" class="game-panel active">
+          <div class="game-card">
+            <div class="game-header">
+              <h3>🖼️ Gim 1: Tebak Gambar</h3>
+              <span class="score-pill" id="g1-score">Skor: 0</span>
+            </div>
+            <p>Amati gambar objek di bawah ini. Termasuk kategori manakah objek tersebut?</p>
+            <div class="g1-stage">
+              <div id="g1-emoji" class="big-emoji">🐢</div>
+              <h4 id="g1-label">Kura-kura</h4>
+            </div>
+            <div class="g1-controls">
+              <button class="btn btn-success btn-lg" onclick="answerGame1('hidup')">🌱 Makhluk Hidup</button>
+              <button class="btn btn-secondary btn-lg" onclick="answerGame1('tak_hidup')">🪨 Benda Tidak Hidup</button>
+            </div>
+            <p id="g1-feedback" class="feedback-msg"></p>
+            <button id="g1-next" class="btn btn-primary hidden" onclick="nextGame1()">Soal Berikutnya ➡️</button>
+          </div>
+        </div>
+
+        <!-- GAME 2: KELOMPOKKAN -->
+        <div id="game-2" class="game-panel">
+          <div class="game-card">
+            <div class="game-header">
+              <h3>🗂️ Gim 2: Kelompokkan Objek</h3>
+              <span class="score-pill" id="g2-score">Tersusun: 0 / 8</span>
+            </div>
+            <p>Klik objek di kotak atas, lalu klik kotak kategori yang tepat di bawahnya!</p>
+            <div id="g2-pool" class="item-pool"></div>
+            <div class="category-buckets">
+              <div class="bucket" data-cat="Hewan" onclick="placeToBucket('Hewan')">
+                <h4>🐾 Hewan</h4>
+                <div class="bucket-items" id="bucket-Hewan"></div>
+              </div>
+              <div class="bucket" data-cat="Tumbuhan" onclick="placeToBucket('Tumbuhan')">
+                <h4>🌻 Tumbuhan</h4>
+                <div class="bucket-items" id="bucket-Tumbuhan"></div>
+              </div>
+              <div class="bucket" data-cat="Manusia" onclick="placeToBucket('Manusia')">
+                <h4>🧑 Manusia</h4>
+                <div class="bucket-items" id="bucket-Manusia"></div>
+              </div>
+              <div class="bucket" data-cat="Benda Tak Hidup" onclick="placeToBucket('Benda Tak Hidup')">
+                <h4>🪨 Benda Tak Hidup</h4>
+                <div class="bucket-items" id="bucket-Benda Tak Hidup"></div>
+              </div>
+            </div>
+            <p id="g2-feedback" class="feedback-msg"></p>
+            <button class="btn btn-outline btn-sm" onclick="initGame2()">🔄 Ulangi Gim</button>
+          </div>
+        </div>
+
+        <!-- GAME 3: BENAR ATAU SALAH -->
+        <div id="game-3" class="game-panel">
+          <div class="game-card">
+            <div class="game-header">
+              <h3>⚡ Gim 3: Benar atau Salah</h3>
+              <span class="score-pill" id="g3-score">Skor: 0</span>
+            </div>
+            <p>Baca pernyataan tentang karakteristik makhluk hidup di bawah ini dengan teliti!</p>
+            <div class="statement-box">
+              <p id="g3-statement">Memuat pernyataan...</p>
+            </div>
+            <div class="g1-controls">
+              <button class="btn btn-success btn-lg" onclick="answerGame3(true)">✅ BENAR</button>
+              <button class="btn btn-danger btn-lg" onclick="answerGame3(false)">❌ SALAH</button>
+            </div>
+            <p id="g3-feedback" class="feedback-msg"></p>
+            <button id="g3-next" class="btn btn-primary hidden" onclick="nextGame3()">Pernyataan Berikutnya ➡️</button>
+          </div>
+        </div>
+
+        <!-- GAME 4: MENJODOHKAN -->
+        <div id="game-4" class="game-panel">
+          <div class="game-card">
+            <div class="game-header">
+              <h3>🔗 Gim 4: Menjodohkan Ciri & Contoh</h3>
+              <span class="score-pill" id="g4-score">Terjodoh: 0 / 5</span>
+            </div>
+            <p>Pilih satu <strong>Ciri Makhluk Hidup</strong> di sebelah kiri, lalu pilih <strong>Contoh Peristiwa</strong> yang sesuai di sebelah kanan.</p>
+            <div class="match-container">
+              <div class="match-col" id="g4-left"></div>
+              <div class="match-col" id="g4-right"></div>
+            </div>
+            <p id="g4-feedback" class="feedback-msg"></p>
+            <button class="btn btn-outline btn-sm" onclick="initGame4()">🔄 Acak Ulang</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: KUIS EVALUASI ================= -->
+      <section id="tab-kuis" class="tab-content">
+        <div id="quiz-intro" class="quiz-box">
+          <h2>📝 Kuis Evaluasi Akhir (15 Soal)</h2>
+          <p>Uji pemahamanmu mengenai seluruh materi Karakteristik dan Klasifikasi Makhluk Hidup. Kuis terdiri dari soal tingkat <strong>Mudah</strong>, <strong>Sedang</strong>, dan <strong>HOTS</strong>.</p>
+          <ul class="quiz-rules">
+            <li>Setiap jawaban langsung menampilkan pembahasan konsep.</li>
+            <li>Nilai akhir otomatis tersimpan ke halaman Rekap dan dikirim ke Google Spreadsheet guru.</li>
+          </ul>
+          <button class="btn btn-primary btn-lg" onclick="startQuiz()">▶️ Mulai Kuis Sekarang</button>
+        </div>
+
+        <div id="quiz-active" class="quiz-box hidden">
+          <div class="quiz-topbar">
+            <span id="quiz-progress">Soal 1 dari 15</span>
+            <span id="quiz-level-badge" class="level-badge">Mudah</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+          </div>
+
+          <h3 id="quiz-question" class="quiz-question-text">Pertanyaan akan muncul di sini</h3>
+          <div id="quiz-options" class="quiz-options-list"></div>
+
+          <div id="quiz-explanation" class="explanation-box hidden">
+            <h4 id="exp-title">Pembahasan</h4>
+            <p id="exp-text"></p>
+          </div>
+
+          <div class="quiz-footer">
+            <button id="quiz-next-btn" class="btn btn-primary hidden" onclick="nextQuestion()">Lanjut ke Soal Berikutnya ➡️</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-box hidden">
+          <h2>🎉 Hasil Evaluasi Belajar</h2>
+          <div class="result-score-circle">
+            <span id="res-percentage">0%</span>
+            <small>Nilai Akhir</small>
+          </div>
+          <p id="res-motivation" class="motivation-text"></p>
+          <div class="result-stats">
+            <div class="stat-item"><span>Nama</span><strong id="res-name">-</strong></div>
+            <div class="stat-item"><span>Kelas</span><strong id="res-class">-</strong></div>
+            <div class="stat-item"><span>Jawaban Benar</span><strong id="res-correct" class="text-green">0</strong></div>
+            <div class="stat-item"><span>Jawaban Salah</span><strong id="res-wrong" class="text-red">0</strong></div>
+          </div>
+          <p id="sync-status" class="sync-badge">⏳ Mengirim nilai ke Google Spreadsheet...</p>
+          <div class="result-actions">
+            <button class="btn btn-primary" onclick="startQuiz()">🔄 Kerjakan Ulang Kuis</button>
+            <button class="btn btn-secondary" onclick="switchTab('tab-rekap')">📊 Lihat Rekap Nilai</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: REKAP HASIL BELAJAR ================= -->
+      <section id="tab-rekap" class="tab-content">
+        <div class="section-header">
+          <h2>🏆 Rekap Hasil Belajar Peserta Didik</h2>
+          <p>Riwayat pengerjaan kuis tersimpan di perangkat ini dan otomatis terkirim ke Google Spreadsheet guru.</p>
+        </div>
+
+        <div class="rekap-toolbar">
+          <a id="btn-rekap-sheet" href="#" target="_blank" rel="noopener" class="btn btn-success">📊 Buka Google Spreadsheet Guru</a>
+          <button class="btn btn-outline btn-sm" onclick="clearLocalHistory()">🗑️ Hapus Riwayat Lokal</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Peserta Didik</th>
+                <th>Kelas</th>
+                <th>Tanggal Pengerjaan</th>
+                <th>Benar</th>
+                <th>Salah</th>
+                <th>Nilai Akhir</th>
+              </tr>
+            </thead>
+            <tbody id="rekap-tbody">
+              <tr>
+                <td colspan="7" style="text-align:center;">Belum ada riwayat pengerjaan kuis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
